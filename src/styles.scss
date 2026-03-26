@@ -1,0 +1,193 @@
+// Сброс и базовые стили
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  line-height: 1.5;
+}
+
+// Контейнер приложения
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+// Лента постов
+#timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.timeline-post {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  .post-text {
+    margin-bottom: 12px;
+    font-size: 16px;
+    white-space: pre-wrap;
+  }
+
+  .post-coords {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #666;
+
+    .coord-link {
+      color: #4caf50;
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .post-time {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #999;
+  }
+}
+
+// Форма ввода
+.input-area {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 16px;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: #4caf50;
+    }
+
+    &.invalid {
+      border-color: #f44336;
+    }
+  }
+}
+
+// Модальное окно
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+
+  .modal-content {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+
+    h3 {
+      margin-bottom: 12px;
+    }
+    p {
+      margin-bottom: 16px;
+      color: #666;
+    }
+
+    code {
+      background: #f5f5f5;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 12px;
+
+      &.invalid {
+        border-color: #f44336;
+      }
+    }
+
+    .error {
+      color: #f44336;
+      font-size: 13px;
+      margin-bottom: 12px;
+      min-height: 20px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+
+      button {
+        padding: 8px 20px;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+
+        &#coord-ok {
+          background: #4caf50;
+          color: white;
+          &:hover {
+            background: #45a049;
+          }
+        }
+
+        &#coord-cancel {
+          background: #e0e0e0;
+          color: #333;
+          &:hover {
+            background: #d0d0d0;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Адаптивность
+@media (max-width: 600px) {
+  .app {
+    padding: 12px;
+  }
+  .timeline-post {
+    padding: 16px;
+  }
+  .input-area {
+    padding: 12px;
+  }
+}

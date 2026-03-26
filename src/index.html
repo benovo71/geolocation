@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timeline</title>
+    <meta name="description" content="Лента постов с геопозицией" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>🗓️ Timeline</h1>
+      </header>
+
+      <!-- Лента постов -->
+      <main id="timeline" aria-live="polite">
+        <!-- Пример поста (можно удалить) -->
+        <article class="timeline-post">
+          <div class="post-content">
+            <p class="post-text">Пример текстовой записи</p>
+            <div class="post-coords">
+              <span class="coord-icon">📍</span>
+              <span class="coord-value">55.75124, 37.61842</span>
+              <a
+                href="https://www.google.com/maps?q=55.75124,37.61842"
+                target="_blank"
+                class="coord-link"
+                >🔗</a
+              >
+            </div>
+          </div>
+          <time class="post-time">27.03.2026, 12:00</time>
+        </article>
+      </main>
+
+      <!-- Поле ввода -->
+      <footer class="input-area">
+        <input
+          type="text"
+          id="post-input"
+          placeholder="Напишите что-нибудь и нажмите Enter..."
+          autocomplete="off"
+        />
+      </footer>
+    </div>
+  </body>
+</html>
